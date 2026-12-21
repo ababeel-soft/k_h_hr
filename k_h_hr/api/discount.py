@@ -59,7 +59,9 @@ def showroom_percent():
     whether operations has configured it yet."""
     value = frappe.db.get_single_value(
         "KH HR Settings", "showroom_discount_percent")
-    configured = value is not None
+    # A freshly created Single returns 0, not None, before anyone saves it.
+    # Treat 0 as "not configured" so the prototype assumption is explicit.
+    configured = value not in (None, 0)
     return envelope({
         "percent": float(value if configured else DEFAULT_SHOWROOM_DISCOUNT_PERCENT),
         "is_assumption": not configured,
