@@ -10,10 +10,15 @@ driver or installer endpoints belong here.
 - Verified installed in the site DB via `bench --site K_H_14 execute
   frappe.get_installed_apps` (k_h_hr is in the list).
 - `bench build --app k_h_hr` succeeds.
-- `bench --site K_H_14 run-tests --app k_h_hr` → 17 tests, OK.
+- `bench --site K_H_14 migrate` created all four DocTypes: HR Request Log,
+  HR Approval Step, HR Overtime Request, KH HR Settings.
+- `bench --site K_H_14 run-tests --app k_h_hr` → 19 tests, OK.
 - `bench --site K_H_14 execute k_h_hr.api.core.policy_snapshot` reaches the
   endpoint and returns the designed `FORBIDDEN` error for an Administrator
   session with no linked Employee — expected, not a defect.
+- `bench --site K_H_14 execute k_h_hr.api.discount.showroom_percent` returns
+  `{"percent": 10, "is_assumption": true}` until operations saves the real
+  rate in KH HR Settings.
 
 ### Which `order_k_h` is authoritative
 
