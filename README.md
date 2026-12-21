@@ -46,19 +46,31 @@ HRMS 14.38.1). Frappe/ERPNext/HRMS DocTypes remain the system of record.
 - `k_h_hr/api/tasks.py`, `discount.py`, `notifications.py`, `reports.py` —
   endpoint surfaces with explicit TODOs for client-specific DocTypes/fields.
 
-## What is deliberately NOT finished
+## What is implemented (2026-12-21)
 
-Search `TODO(backend-team):` for the exact list. The main open items:
+- `HR Request Log` + child `HR Approval Step`: one mobile-facing list across
+  all seven request types, with the server-owned chain and policy-check record.
+- `HR Overtime Request` custom DocType (HRMS v14 has no Overtime Request).
+- `KH HR Settings` Single: authoritative showroom discount rate; the response
+  flags `is_assumption` until operations sets a real value.
+- `requests.py`: create/submit, list, cancel and approve/reject with Frappe
+  role checks. The client never chooses the next approver.
+- `core.bootstrap`: employee, team, punches, balances, requests, tasks,
+  projects, purchases and the authoritative policy snapshot in one call.
+- `reports.py`: all four report payloads computed from Frappe records.
+- `discount.py`: purchases and configurable rates.
 
-1. An `HR Request Log` DocType to list requests across several standard DocTypes.
-2. Per-DocType cancel and the approval workflow with role checks and notifications.
-3. Custom DocTypes: Overtime Request, in-app Notification, withdrawal exception.
-4. Confirmation of client-specific field names (Employee→Customer link, leave
-   types, loan outstanding field, shift assignment).
-5. Real showroom discount source and the four report metric definitions.
+## Still open (client / dev-team decisions)
 
-Endpoints marked `NOT_IMPLEMENTED` fail explicitly rather than returning
-plausible-but-wrong data. Do not ship them as-is.
+1. **Notifications** — deliberately out of scope for this change.
+2. **Showroom discount** — set the real value in KH HR Settings; the 10%
+   default is the prototype's assumption.
+3. **Report weights** — 35/25/40 come from the prototype, not the policy docs.
+4. **Client field names** — leave type names, Employee→Customer link and loan
+   outstanding field are matched defensively; confirm them on the live site.
+5. **Approval role mapping** — `ROLE_FOR_STEP` in requests.py assumes
+   `HR Manager`, `Branch Manager`, `System Manager`; adjust if the client uses
+   different role names.
 
 ## Verify locally (no bench needed)
 

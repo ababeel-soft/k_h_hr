@@ -18,6 +18,7 @@ from k_h_hr.api.policy import (
     employee_discount_percent,
     in_withdraw_window,
     max_loan,
+    performance_score,
     work_days,
 )
 
@@ -119,6 +120,16 @@ class LeaveRules(unittest.TestCase):
         errors = check_leave(make_input(), "annual", date(2026, 1, 20),
                              date(2026, 1, 11), "سفر", False)
         self.assertTrue(any(e.code == "INVALID_DATES" for e in errors))
+
+
+class PerformanceScore(unittest.TestCase):
+    def test_weights_follow_the_prototype(self):
+        # 0.35*1 + 0.25*1 + 0.40*1 = 1.0 -> 100
+        self.assertEqual(performance_score(1.0, 1.0, 1.0), 100)
+
+    def test_excuse_penalty_is_three_points_each(self):
+        self.assertEqual(performance_score(1.0, 1.0, 0.5), 80)
+        self.assertEqual(performance_score(1.0, 1.0, 0.5, 1), 77)
 
 
 class ExcuseAndDiscountRules(unittest.TestCase):

@@ -1,0 +1,32 @@
+{
+ "actions": [],
+ "autoname": "format:HR-OTR-{YYYY}-{#####}",
+ "creation": "2026-12-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["employee", "employee_name", "date", "from_time", "to_time", "hours", "task", "reason", "status"],
+ "fields": [
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Employee", "options": "Employee", "reqd": 1},
+  {"fieldname": "employee_name", "fieldtype": "Data", "label": "Employee Name", "read_only": 1},
+  {"fieldname": "date", "fieldtype": "Date", "label": "Date", "reqd": 1},
+  {"fieldname": "from_time", "fieldtype": "Data", "label": "From"},
+  {"fieldname": "to_time", "fieldtype": "Data", "label": "To"},
+  {"fieldname": "hours", "fieldtype": "Float", "label": "Hours"},
+  {"fieldname": "task", "fieldtype": "Data", "label": "Task"},
+  {"fieldname": "reason", "fieldtype": "Small Text", "label": "Reason"},
+  {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "pending\napproved\nrejected", "default": "pending"}
+ ],
+ "links": [],
+ "modified": "2026-12-21 00:00:00.000000",
+ "module": "Khair Home HR",
+ "name": "HR Overtime Request",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "HR Manager", "read": 1, "write": 1, "create": 1},
+  {"role": "Branch Manager", "read": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

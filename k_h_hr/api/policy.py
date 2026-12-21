@@ -180,6 +180,21 @@ def check_leave(inp: PolicyInput, kind: str, from_date: date, to_date: date,
     return errors
 
 
+def performance_score(attendance: float, punctuality: float,
+                      on_time_tasks: float, excess_excuses: int = 0) -> int:
+    """Monthly performance score from the prototype (35/25/40 weights).
+
+    The policy document only says exceeding the 10-excuse quota affects the
+    QUARTERLY evaluation; the exact weights come from the interactive
+    prototype and are therefore marked as an assumption in the contract.
+    """
+    penalty = max(0, excess_excuses) * 0.03
+    raw = max(0.0, min(1.0,
+                       attendance * 0.35 + punctuality * 0.25 +
+                       on_time_tasks * 0.40 - penalty))
+    return round(raw * 100)
+
+
 def check_excuses(inp: PolicyInput) -> list[Violation]:
     """Exceeding 10 excuses is an accountability matter, not a hard block.
 

@@ -1,0 +1,24 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["who", "status", "at", "by", "idx"],
+ "fields": [
+  {"fieldname": "who", "fieldtype": "Data", "label": "Approver", "reqd": 1},
+  {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "pending\napproved\nrejected", "default": "pending"},
+  {"fieldname": "at", "fieldtype": "Datetime", "label": "Decided At"},
+  {"fieldname": "by", "fieldtype": "Data", "label": "Decided By"},
+  {"fieldname": "idx", "fieldtype": "Int", "label": "Index", "hidden": 1}
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-21 00:00:00.000000",
+ "module": "Khair Home HR",
+ "name": "HR Approval Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

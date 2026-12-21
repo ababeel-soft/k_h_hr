@@ -1,0 +1,26 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["showroom_discount_percent", "employee_discount_percent", "monthly_purchase_limit"],
+ "fields": [
+  {"fieldname": "showroom_discount_percent", "fieldtype": "Float", "label": "Showroom Discount Percent", "default": "10", "description": "Authoritative customer discount; replaces the 10% assumption in the prototype."},
+  {"fieldname": "employee_discount_percent", "fieldtype": "Float", "label": "Employee Discount Percent", "default": "30"},
+  {"fieldname": "monthly_purchase_limit", "fieldtype": "Currency", "label": "Monthly Purchase Limit", "default": "2500"}
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-21 00:00:00.000000",
+ "module": "Khair Home HR",
+ "name": "KH HR Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1},
+  {"role": "HR Manager", "read": 1, "write": 1},
+  {"role": "All", "read": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
