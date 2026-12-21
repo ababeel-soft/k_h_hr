@@ -1,7 +1,33 @@
 # k_h_hr — Khair Home HR backend
 
-**Status: scaffold, not deployed.** HR only. No sales, warehouse, driver or
-installer endpoints belong here.
+**Status: deployed on the live `K_H_14` bench.** HR only. No sales, warehouse,
+driver or installer endpoints belong here.
+
+### Deployment record (2026-12-21)
+
+- Installed: `bench get-app k_h_hr https://github.com/ababeel-soft/k_h_hr.git`
+  then `bench --site K_H_14 install-app k_h_hr`.
+- Verified installed in the site DB via `bench --site K_H_14 execute
+  frappe.get_installed_apps` (k_h_hr is in the list).
+- `bench build --app k_h_hr` succeeds.
+- `bench --site K_H_14 run-tests --app k_h_hr` → 17 tests, OK.
+- `bench --site K_H_14 execute k_h_hr.api.core.policy_snapshot` reaches the
+  endpoint and returns the designed `FORBIDDEN` error for an Administrator
+  session with no linked Employee — expected, not a defect.
+
+### Which `order_k_h` is authoritative
+
+`apps/order_k_h` is the live one: commits through 2026-11-26, uncommitted new
+DocTypes (`inter_warehouse_transfer`, `children_items`), test files from
+2026-12-15, and a JS bundle rebuilt on 2026-12-21. `apps/order_k_h_new` is a
+stale clone (last real change 2026-11-26, no tests, no working changes) AND is
+broken: its folder is `order_k_h_new` but its Python package is `order_k_h`,
+which makes `bench` fail with `ModuleNotFoundError: No module named
+'order_k_h_new'`.
+
+`order_k_h_new` has therefore been REMOVED FROM `sites/apps.txt` only — no
+files or code were deleted. If the team decides it is needed, restore its line
+and fix the package/`modules.txt` mismatch first.
 
 This app implements the backend half of `docs/hr-api-contract.md` on a Frappe
 14 bench (live bench: `K_H_14`, Frappe 14.101.1 / ERPNext 14.92.14 /
